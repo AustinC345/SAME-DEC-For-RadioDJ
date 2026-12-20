@@ -116,7 +116,7 @@ RUNNING & CONTROLS
 ------------------
 1. Prepare your 44.1 kHz, 16-bit, mono PCM .wav test files (if desired).
    
-2. Run HybridEasRouter.exe.
+2. Run main.exe.
    
 3. Check the TEST AUDIO VALIDATION block at startup to confirm whether
    eas_test_audio_path and ipaws_test_audio_path exist and contain payload
