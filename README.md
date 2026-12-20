@@ -1,7 +1,5 @@
 # SAME-DEC-For-RadioDJ
 EAS SAME Decoder for RadioDJ
-
-HYBRID EAS AUDIO ROUTER
 =======================
 
 Windows C++ Emergency Alert System (EAS) audio router for RadioDJ (RadioDJ.exe),
@@ -13,7 +11,7 @@ ARCHITECTURE
 ------------
 * SDR / aux or mic Input (Mandatory Weather Feed):
   Routes a dedicated waveIn audio device into samedec.exe and filters decoded
-  ZCZC headers for configured FIPS codes and weather event codes. You do NOT need a SDR you DO NEED a radio of some type.
+  ZCZC headers for configured FIPS codes and weather event codes. You do NOT need a SDR you. DO NEED a radio of some type.
   You can use a local FM radio station or a NOAA weather radio station.
 
 * Spectrum Input (Optional Non-Weather Feed):
@@ -54,57 +52,77 @@ Place eas_config.ini in the same directory as HybridEasRouter.exe.
 
 [audio]
 User main.exe -l OR --list-devices to get the audio device ID.
-  output_device_id         Broadcast waveOut device index (-1 = Windows default;
-                           prompts if out of range).
-  sdr_input_device_id      Primary waveIn device index for weather alerts.
-  spectrum_input_device_id Optional secondary waveIn device index for non-weather
-                           alerts (-1 to disable).
-  target_process           Executable name to mute/unmute during EAS playback
-                           (default: RadioDJ.exe).
+
+
+  output_device_id  =  Broadcast waveOut device index.
+                           
+  sdr_input_device_id   =   Primary waveIn device index for weather alerts.
+  
+  spectrum_input_device_id = Optional secondary waveIn device index for non-weather alerts (-1 to disable).
+                           
+  target_process  =  Executable name to mute/unmute during EAS playback (default: RadioDJ.exe).
+                           
 
 [eas]
-  same_fips_list           Comma-separated FIPS codes joined with "-" in
-                           generated SAME headers. Get FIPS codes here https://www.weather.gov/nwr/Maps
+  same_fips_list    =       Comma-separated FIPS codes joined with "-" in generated SAME headers. Get FIPS codes here https://www.weather.gov/nwr/Maps
+                           
 
-  sdr_match_fips           Comma-separated FIPS codes accepted by hardware
-                           decoders (000000 for national). Get FIPS codes here https://www.weather.gov/nwr/Maps
+  sdr_match_fips      =     Comma-separated FIPS codes accepted by hardware decoders (000000 for national). Get FIPS codes here https://www.weather.gov/nwr/Maps
 
-  originator_id            8-character SAME originator identifier.
-  rwt_duration             4-character SAME purge/duration string for RWT (0015).
-  alert_duration           4-character SAME purge/duration string for alerts (0100).
-  eas_test_audio_path      Path to WAV file for EAS test playback (silent skip if
-                           missing/invalid).
-  ipaws_test_audio_path    Path to WAV file for IPAWS test playback (silent skip
-                           if missing/invalid).
-  ipaws_test_url           Optional reference URL retained in config/struct.
+  originator_id      =      8-character SAME originator identifier.
+  
+  rwt_duration        =     4-character SAME purge/duration string for RWT (0015).
+  
+  alert_duration      =     4-character SAME purge/duration string for alerts (0100).
+  
+  eas_test_audio_path  =    Path to WAV file for EAS test playback (silent skip if missing/invalid).
+  
+  ipaws_test_audio_path   = Path to WAV file for IPAWS test playback (silent skip if missing/invalid).
+  
+  ipaws_test_url     =      Optional reference URL retained in config/struct.
 
 
 
-Unfortunately NOAA does not publish a list or map of the NWS zone/county codes so you can google your state and county to the the NWS zone/county codes. EX: The Public Forecast & Fire Weather Zone for Boston is MAZ015
+Unfortunately NOAA does not publish a list or map of the NWS zone/county codes so you can Google your state and county to the the NWS zone/county codes. EX: The Public Forecast & Fire Weather Zone for Boston is MAZ015.
+
 
 [ipaws]
-  nws_zones                Comma-separated NWS zone/county codes queried from
-                           api.weather.gov.
-  poll_interval_ms         Polling interval in ms for IPAWS alerts (60000).
-  hold_poll_interval_ms    Polling interval in ms for auto weather hold (300000).
-  yield_keywords           Case-insensitive FIPS/zone/county tokens that yield
-                           IPAWS alerts to hardware feeds.
+
+  nws_zones       =         Comma-separated NWS zone/county codes queried from api.weather.gov.
+  
+  poll_interval_ms    =     Polling interval in ms for IPAWS alerts (60000).
+  
+  hold_poll_interval_ms  =  Polling interval in ms for auto weather hold (300000).
+  
+  yield_keywords      =     Case-insensitive FIPS/zone/county tokens that yield IPAWS alerts to hardware feeds.
+
+  
 
 [schedule]
-  weekly_test_day          Day of week (0 = Sunday .. 6 = Saturday; 3 = Wednesday).
-  wav_test_hour            Hour (0-23) for scheduled EAS WAV test.
-  wav_test_minute          Minute (0-59) for scheduled EAS WAV test.
-  tts_test_hour            Hour (0-23) for scheduled IPAWS test audio.
-  tts_test_minute          Minute (0-59) for scheduled IPAWS test audio.
+  weekly_test_day    =      Day of week (0 = Sunday .. 6 = Saturday; 3 = Wednesday).
+  
+  wav_test_hour        =    Hour (0-23) for scheduled EAS WAV test.
+  
+  wav_test_minute     =     Minute (0-59) for scheduled EAS WAV test.
+  
+  tts_test_hour       =     Hour (0-23) for scheduled IPAWS test audio.
+  
+  tts_test_minute       =   Minute (0-59) for scheduled IPAWS test audio.
+
+  
 
 
 RUNNING & CONTROLS
 ------------------
 1. Prepare your 44.1 kHz, 16-bit, mono PCM .wav test files (if desired).
+   
 2. Run HybridEasRouter.exe.
+   
 3. Check the TEST AUDIO VALIDATION block at startup to confirm whether
    eas_test_audio_path and ipaws_test_audio_path exist and contain payload
    past the 44-byte header.
+
+   
 4. Runtime hotkeys:
    F6  Trigger manual EAS test WAV playback.
    F7  Trigger manual IPAWS test WAV playback.
