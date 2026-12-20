@@ -32,17 +32,6 @@ ARCHITECTURE
   (no TTS fallback and no mute).
 
 
-REPOSITORY LAYOUT
------------------
-hybrid-eas-router/
-  .gitignore
-  LICENSE
-  README.txt
-  eas_config.ini
-  src/
-    MAIN.cpp
-
-
 PREREQUISITES
 -------------
 * OS: Windows (uses WinMM, WinINet, Core Audio COM APIs, and CreateProcessA).
@@ -64,6 +53,7 @@ CONFIGURATION (eas_config.ini)
 Place eas_config.ini in the same directory as HybridEasRouter.exe.
 
 [audio]
+User main.exe -l OR --list-devices to get the audio device ID.
   output_device_id         Broadcast waveOut device index (-1 = Windows default;
                            prompts if out of range).
   sdr_input_device_id      Primary waveIn device index for weather alerts.
