@@ -1,6 +1,6 @@
-# SAME-DEC-For-RadioDJ
-EAS SAME Decoder for RadioDJ
+EAS SAME Decoder / IPAWS interrupter for RadioDJ
 =======================
+Whenever a EAS Tone is heard by the SDR /MIC input it mutes RadioDJ and plays the EAS Alert Live. With IPAWS it checks the NOAA API for alerts for your specified area or areas and uses TTS to play the alert. Then when the alert is done playing it mutes the SDR / MIC input and unmutes RadioDJ. 
 
 Windows C++ Emergency Alert System (EAS) audio router for RadioDJ (RadioDJ.exe),
 packaged with external INI configuration, file-backed test playback, and
