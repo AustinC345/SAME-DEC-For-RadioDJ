@@ -32,18 +32,9 @@ ARCHITECTURE
 
 PREREQUISITES
 -------------
-* OS: Windows (uses WinMM, WinINet, Core Audio COM APIs, and CreateProcessA).
-* Compiler: MSVC (Visual Studio 2019/2022/2026 C++17 toolset).
+* OS: Windows
 * Decoder Binary: samedec.exe placed alongside main.exe (or on PATH).
 * Automation Target: RadioDJ.exe (or another executable set in target_process).
-
-
-BUILD INSTRUCTIONS
-------------------
-1. Open an x64 Native Tools Command Prompt for VS.
-2. From the repository root, compile src\MAIN.cpp with the required Windows libs:
-
-   cl /EHsc /std:c++17 src\MAIN.cpp /Fe:HybridEasRouter.exe winmm.lib wininet.lib ole32.lib
 
 
 CONFIGURATION (eas_config.ini)
